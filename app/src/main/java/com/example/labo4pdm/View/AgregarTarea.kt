@@ -12,7 +12,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -23,14 +22,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
-import com.example.labo4pdm.Model.Tarea
 import com.example.labo4pdm.Navegation.RutaListaTarea
-import com.example.labo4pdm.ViewModel.GeneralViewModel
+import com.example.labo4pdm.ViewModel.ViewModelTarea
 
 @Composable
-fun AgregarTarea(navController: NavHostController, viewModel: GeneralViewModel) {
-
-    val tareas = viewModel.tareas.collectAsState()
+fun AgregarTarea(navController: NavHostController, viewModel: ViewModelTarea) {
 
     var nuevoTitulo by remember { mutableStateOf("") }
     var nuevaDescripcion by remember { mutableStateOf("") }
@@ -77,13 +73,7 @@ fun AgregarTarea(navController: NavHostController, viewModel: GeneralViewModel) 
             Button(
                 onClick = {
 
-                    val nuevaTarea = Tarea(
-                        id = tareas.value.size + 1,
-                        titulo = nuevoTitulo,
-                        descripcion = nuevaDescripcion
-                    )
-
-                    viewModel.agregarTarea(nuevaTarea)
+                    viewModel.agregarTarea(nuevoTitulo, nuevaDescripcion)
 
                     nuevoTitulo = ""
                     nuevaDescripcion = ""

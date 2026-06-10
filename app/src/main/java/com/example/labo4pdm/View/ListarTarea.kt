@@ -21,14 +21,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
-import com.example.labo4pdm.Model.Tarea
-import com.example.labo4pdm.Navegation.RutaListaTarea
-import com.example.labo4pdm.ViewModel.GeneralViewModel
-
+import com.example.labo4pdm.ViewModel.ViewModelTarea
+import androidx.compose.runtime.getValue
 
 @Composable
-fun ListarTarea(navController: NavHostController, viewModel: GeneralViewModel) {
-    val tareas = viewModel.tareas.collectAsState()
+fun ListarTarea(navController: NavHostController, viewModel: ViewModelTarea) {
+    val tareas by viewModel.tareas.collectAsState()
 
     Scaffold(
         modifier = Modifier
@@ -54,12 +52,12 @@ fun ListarTarea(navController: NavHostController, viewModel: GeneralViewModel) {
             Spacer(modifier = Modifier.height(12.dp))
 
             LazyColumn(modifier = Modifier.padding(paddingValues)) {
-                items(tareas.value) { tarea ->
+                items(tareas) { tarea ->
                     //Componente que es una card
                     Text(
                         "Titulo de la tarea: " + tarea.titulo  +
                                 "\nDescripcion de la tarea: " + tarea.descripcion +
-                                "\nFecha de creacion" + tarea.finFecha +
+                                "\nFecha de creacion" + tarea.fechaEntrega +
                                 "\nSe realizo la tarea: " + tarea.estaCompleto,
                         color = Color.White
                     )

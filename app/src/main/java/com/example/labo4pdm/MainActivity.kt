@@ -11,7 +11,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.labo4pdm.Navegation.Nav
+import com.example.labo4pdm.ViewModel.ViewModelTarea
+import com.example.labo4pdm.ViewModel.ViewModelTareaFactory
+import com.example.labo4pdm.data.AppDatabase
 import com.example.labo4pdm.ui.theme.Labo4PDMTheme
 
 class MainActivity : ComponentActivity() {
@@ -20,7 +24,14 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Labo4PDMTheme {
-                Nav()
+                val baseDeDatos = AppDatabase.getDatabase(applicationContext)
+
+                // ViewModel Libros
+                val tareaDAO = baseDeDatos.tareaDao()
+                val tareaFactory = ViewModelTareaFactory(tareaDAO)
+                val tareaVm: ViewModelTarea = viewModel(factory = tareaFactory)
+
+                Nav(tareaVm)
             }
         }
     }
